@@ -5,6 +5,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Api\TransactionController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\TransactionController as AdminTransactionController;
 
 
@@ -30,7 +31,8 @@ Route::get('/transactions/{id}/pdf', [
 ]);
 
 // Login
-Route::get('/login', [AuthController::class, 'showLogin']);
+Route::get('/login', [AuthController::class, 'showLogin'])
+    ->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 
 
@@ -49,7 +51,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/transactions', [AdminTransactionController::class, 'index'])
     ->name('admin.transactions.index');
 
+    Route::get('/admin/transactions/{id}', [AdminTransactionController::class, 'show'])
+    ->name('admin.transactions.show');
+
     // Logout
     Route::post('/logout', [AuthController::class, 'logout']);
+
+    Route::get('/admin/reports', [ReportController::class, 'index'])
+    ->name('admin.reports.index');
 
 });

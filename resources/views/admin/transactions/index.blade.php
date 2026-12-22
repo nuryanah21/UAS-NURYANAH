@@ -37,6 +37,7 @@
                             <th>Nama Pelanggan</th>
                             <th>Tanggal</th>
                             <th>Total</th>
+                            <th>Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -47,6 +48,12 @@
                                 <td>{{ $transaction->customer_name }}</td>
                                 <td>{{ $transaction->created_at->format('d-m-Y H:i') }}</td>
                                 <td>Rp {{ number_format($transaction->total, 0, ',', '.') }}</td>
+                                <td>
+                                    <a href="{{ route('admin.transactions.show', $transaction->id) }}"
+                                        class="btn btn-primary btn-sm">
+                                        Detail
+                                    </a>
+                                </td>
                             </tr>
                         @empty
                             <tr>

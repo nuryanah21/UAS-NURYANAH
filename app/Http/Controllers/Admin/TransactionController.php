@@ -13,4 +13,11 @@ class TransactionController extends Controller
 
         return view('admin.transactions.index', compact('transactions'));
     }
+
+    public function show($id)
+    {
+    $transaction = Transaction::with('details')->findOrFail($id);
+
+    return view('transactions.receipt', compact('transaction'));
+    }
 }

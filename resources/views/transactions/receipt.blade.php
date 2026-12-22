@@ -125,9 +125,17 @@
 
         <div class="d-flex justify-content-center gap-2 no-print mt-4">
 
-            <a href="/" class="btn btn-secondary">
-                Home
-            </a>
+            @if (request()->is('admin/transactions/*'))
+    <a href="{{ route('admin.transactions.index') }}"
+       class="btn btn-secondary">
+        Kembali ke Riwayat Transaksi
+    </a>
+@else
+    <a href="{{ route('home') }}"
+       class="btn btn-secondary">
+        Kembali ke Home
+    </a>
+@endif
 
             <button onclick="window.print()"
                     class="btn btn-primary">

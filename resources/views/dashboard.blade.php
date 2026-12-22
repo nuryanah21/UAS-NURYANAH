@@ -66,7 +66,11 @@
                 <div class="card shadow-sm">
                     <div class="card-body">
                         <h5>Transaksi</h5>
-                        <p>Lihat transaksi penjualan.</p>
+                        <p>Kelola data transaksi.</p>
+                        <a href="{{ route('admin.transactions.index') }}"
+                            class="btn btn-primary">
+                            Lihat Transaksi
+                        </a>
                     </div>
                 </div>
             </div>
@@ -76,6 +80,10 @@
                     <div class="card-body">
                         <h5>Laporan</h5>
                         <p>Informasi penjualan produk.</p>
+                        <a href="{{ route('admin.reports.index') }}"
+                            class="btn btn-primary mt-2">
+                            Lihat Laporan
+                        </a>
                     </div>
                 </div>
             </div>
